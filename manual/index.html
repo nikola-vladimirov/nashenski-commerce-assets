@@ -96,7 +96,7 @@ section{padding:20px 16px}
 <div class="layout">
 <aside id="side">
 	<div class="brand"><img class="mark" src="img/logo.png" alt="" width="34" height="34"><strong><span data-l="en">Nashenski Commerce</span><span data-l="bg">Нашенски Комерс</span></strong></div>
-	<p class="version"><span data-l="en">Manual for version 0.24.0, built 2026-11-26</span><span data-l="bg">Ръководство за версия 0.24.0, изградено на 2026-11-26</span></p>
+	<p class="version"><span data-l="en">Manual for version 0.24.0, built 2026-12-02</span><span data-l="bg">Ръководство за версия 0.24.0, изградено на 2026-12-02</span></p>
 	<div class="lang-switch lang-switch-side" role="group" aria-label="Language / Език">
 		<button type="button" data-set-lang="en" aria-pressed="true">EN</button>
 		<button type="button" data-set-lang="bg" aria-pressed="false">BG</button>
@@ -2765,12 +2765,14 @@ section{padding:20px 16px}
 <h3>What it needs</h3>
 <ul>
 <li>Nashenski Commerce and WooCommerce, both active. This version of Nashenski Commerce needs Nashenski Pro 0.10.0 or newer; an older Pro is paused until you update it.</li>
+<li>Nashenski Pro 0.11.0 and newer need Nashenski Commerce 0.23 or newer. With Nashenski Commerce 0.21, Pro pauses with a notice and still offers its own update.</li>
+<li>Express checkout with couriers also needs WooCommerce Stripe Gateway 11.2.0 or newer.</li>
 <li>WordPress 7.1 or newer.</li>
 <li>PHP 8.2 or newer.</li>
 </ul>
 <p>Nashenski Pro is not on WordPress.org. Updates come from the Nashenski Pro server while the licence is active, and show in Dashboard &gt; Updates like any other update. Enter the licence key in <strong>WooCommerce &gt; Settings &gt; Nashenski Commerce &gt; Nashenski Pro</strong>. Deleting the plugin frees the site's slot on the licence, so you can use the licence on another site.</p>
 <h3>Updating Pro</h3>
-<p>Nashenski Pro 0.10.0 works with Nashenski Commerce 0.21 and 0.23. On Nashenski Commerce 0.21, update Nashenski Pro first, then Nashenski Commerce. Nashenski Commerce 0.23 pauses a Nashenski Pro older than 0.10.0 and says so in a notice on the Plugins screen and the Nashenski settings screen. If the store is already on Nashenski Commerce 0.23, WordPress will not offer the update, because the older Pro's updater needs the older Nashenski Commerce. Upload the Nashenski Pro 0.10.0 zip once in <strong>Plugins &gt; Add New Plugin &gt; Upload Plugin</strong> and replace the installed copy; Pro stays active, with its settings and licence. After that, Pro updates show in Dashboard &gt; Updates again. You get the zip from PristaDigital (<a href="https://pristadigital.com/contact/">pristadigital.com/contact</a>).</p>
+<p>Nashenski Pro 0.11.0 needs Nashenski Commerce 0.23 or newer. On Nashenski Commerce 0.21, update Nashenski Commerce as well: until then the new Pro pauses with a notice. Nashenski Commerce 0.23 pauses a Nashenski Pro older than 0.10.0 and says so in a notice on the Plugins screen and the Nashenski settings screen. If the store is already on Nashenski Commerce 0.23, WordPress will not offer the update, because the older Pro's updater needs the older Nashenski Commerce. Upload the Nashenski Pro 0.10.0 zip once in <strong>Plugins &gt; Add New Plugin &gt; Upload Plugin</strong> and replace the installed copy; Pro stays active, with its settings and licence. After that, Pro updates show in Dashboard &gt; Updates again. You get the zip from PristaDigital (<a href="https://pristadigital.com/contact/">pristadigital.com/contact</a>).</p>
 <p>When Nashenski Commerce is missing, or newer than this Nashenski Pro knows, Pro pauses with a notice and still offers its own update.</p>
 <h3>The assistant</h3>
 <ul>
@@ -2785,6 +2787,29 @@ section{padding:20px 16px}
 <p>Pro writes drafts of the terms, privacy policy, cookie policy and disclaimer from your store's data, with the fields to fill in listed at the top. It also finds your own terms, privacy and cookie pages, shows what is missing compared with its text, and writes only the parts you tick, after you click and type the confirm word. The old text is saved first and can be restored exactly. Pages made with a page builder that keeps its own layout data are only read.</p>
 <h3>Cookies Pro</h3>
 <p>One screen with the cookie scan, the cookie list, the banner and the records of each visitor's choice. The banner can be switched on only after a finished scan. Google Tag Manager with Consent Mode v2, and a <code>[nashenski_cookie_table]</code> shortcode that lists every cookie for your cookie policy.</p>
+<h3>Express checkout with couriers</h3>
+<p>Nashenski Commerce hides the Apple Pay, Google Pay and Link buttons on a store with couriers, because the payment window cannot pick an office, a parcel locker or an address. Pro brings back the buttons of WooCommerce Stripe Gateway, with the delivery picked on the page.</p>
+<ul>
+<li><strong>Turning it on:</strong> tick "Express checkout (Apple Pay, Google Pay, Link) with couriers" in <strong>WooCommerce &gt; Settings &gt; Nashenski Commerce &gt; Nashenski Pro</strong>. It is off until you turn it on. The line under it says whether WooCommerce Stripe Gateway is active, its version and where the buttons show.</li>
+<li><strong>What it needs:</strong> Nashenski Commerce 0.23.2 or newer, WooCommerce Stripe Gateway 11.2.0 or newer with its express buttons (Apple Pay and Google Pay, or Link) on in its own settings, and a courier method in your shipping zone for Bulgaria. With an older Stripe Gateway the buttons stay hidden. The express buttons of WooPayments and PayPal Payments stay hidden.</li>
+<li><strong>The button's wording:</strong> while express checkout is on, Pro shows the Apple Pay and Google Pay buttons with the "Buy" wording, whatever "Button Type" says in the express checkout settings of WooCommerce Stripe Gateway (its default, "Only icon", shows no words), because the Consumer Protection Act (ЗЗП, Art. 49(2)) asks that the order button says the order means paying. Stripe's settings stay as you set them. The Link button has no wording to choose.</li>
+<li><strong>Where the buttons show:</strong> where the settings of WooCommerce Stripe Gateway place them: on the page of a product that ships, and on the cart and checkout pages when the cart ships as one parcel. Where Stripe shows no button, Pro adds nothing to the page.</li>
+<li><strong>The line above the buttons:</strong> "The delivery (office, parcel locker or address) and the total with VAT are shown in the payment window before you confirm. By paying you accept the Terms and conditions.", linked to your terms page. On the classic cart and on the checkout it adds "Choose the delivery on this page; it comes first in the payment window."</li>
+<li><strong>The delivery line:</strong> on product pages and the block cart, "Delivery: not chosen yet" with "Choose the delivery", or the pick and its price with VAT with "Change". The button opens a window with the delivery type (to an office, to a parcel locker, to an address: only those your courier methods offer), the courier, the town and, for an office or a locker, Nashenski Commerce's own list and map. It is the same pick as at the checkout: picked on a product page, it shows at the checkout, and the other way round. On the classic cart and the checkout the buyer picks in Nashenski Commerce's own delivery picker.</li>
+<li><strong>In the payment window:</strong> the picked office, locker or address comes first and selected, priced for a card payment. Then, for an address in Bulgaria, one "to your address in {town}" option per courier, priced for the town of the wallet's address. BOX NOW shows only when it was picked on the page.</li>
+<li><strong>"Address to check":</strong> an order to an address from the payment window gets the street as the wallet wrote it, not picked from the courier's lists. The Waybill column of the order list and the order screen (under the shipping address) show "Address to check" while the order is pending payment, processing or on hold, and a private note says why. Check the street before you make the waybill. An order to a picked office or locker ships there, and the wallet's address stays as the billing address.</li>
+<li><strong>Prices:</strong> the order keeps the delivery price the buyer saw in the payment window. When the courier prices it otherwise at the order, a note gives both prices.</li>
+</ul>
+<p><strong>Limits.</strong></p>
+<ul>
+<li>When a courier answers slowly (over 3 seconds, or over 10 seconds for all couriers together), its option stays out of the payment window, and the delivery line shows no price rather than a wrong one.</li>
+<li>An address outside Bulgaria is refused in the payment window, unless an office or a locker was picked on the page.</li>
+<li>The button on a product page buys only that product: Stripe empties the cart first and does not put it back after a cancel.</li>
+<li>A price to be agreed with the courier (for example a parcel too large) is not offered in the payment window.</li>
+<li>Every plan includes express checkout. When the licence lapses, the buttons keep working and only the setting locks.</li>
+</ul>
+<h3>Pay again after a failed payment</h3>
+<p>When a Stripe payment does not go through, the order stays. 20 minutes later Pro asks Stripe whether the money came; only when Stripe confirms nothing was paid does the order turn Failed and the buyer get one email with a pay button (a customer with an account also gets the link to their orders), and one reminder 24 hours later. Edit or turn it off in <strong>WooCommerce &gt; Settings &gt; Emails</strong>.</p>
 <h3>Privacy</h3>
 <p>The chat goes through the Nashenski Pro server at ai.nashenski.com. The assistant's tools send store and product data, totals, counts, order numbers and statuses. Customers' names, addresses, emails, phone numbers, notes and IP addresses never go to the server or the model, unless you type them into the chat yourself. Saved logins and site secrets never leave the store. The chat is not stored: it lives in the open browser tab and is gone when you close it. The server keeps only the token counts and credit use of each question, and the licence.</p>
 <h3>Credits</h3>
@@ -2795,12 +2820,14 @@ section{padding:20px 16px}
 <h3>Какво изисква</h3>
 <ul>
 <li>Нашенски Комерс и WooCommerce, и двете активни. Тази версия на Нашенски Комерс изисква Нашенски Про 0.10.0 или по-нова; по-стар Про е спрян, докато го обновите.</li>
+<li>Нашенски Про 0.11.0 и по-нови изискват Нашенски Комерс 0.23 или по-нова. С Нашенски Комерс 0.21 Про спира с известие и пак предлага собствената си актуализация.</li>
+<li>Експресното плащане с куриери изисква и WooCommerce Stripe Gateway 11.2.0 или по-нов.</li>
 <li>WordPress 7.1 или по-нов.</li>
 <li>PHP 8.2 или по-нов.</li>
 </ul>
 <p>Нашенски Про не е в WordPress.org. Актуализациите идват от сървъра на Нашенски Про, докато лицензът е активен, и се показват в Табло &gt; Актуализации като всяка друга актуализация. Въведете лицензния ключ в <strong>WooCommerce &gt; Настройки &gt; Нашенски Комерс &gt; Нашенски Про</strong>. Когато изтриете добавката, мястото на сайта в лиценза се освобождава и можете да ползвате лиценза на друг сайт.</p>
 <h3>Обновяване на Про</h3>
-<p>Нашенски Про 0.10.0 работи с Нашенски Комерс 0.21 и 0.23. На Нашенски Комерс 0.21 първо обновете Нашенски Про, после Нашенски Комерс. Нашенски Комерс 0.23 спира Нашенски Про, по-стар от 0.10.0, и казва това с известие в Разширения и в настройките на Нашенски. Ако магазинът вече е на Нашенски Комерс 0.23, WordPress няма да предложи актуализацията, защото обновяването на по-стария Про има нужда от по-стария Нашенски Комерс. Качете zip файла на Нашенски Про 0.10.0 веднъж от <strong>Разширения &gt; Добавяне на разширение &gt; Качване на разширение</strong> и заменете инсталираното копие; добавката остава активна, с настройките и лиценза си. След това актуализациите на Про пак се показват в Табло &gt; Актуализации. Zip файла получавате от PristaDigital (<a href="https://pristadigital.com/contact/">pristadigital.com/contact</a>).</p>
+<p>Нашенски Про 0.11.0 изисква Нашенски Комерс 0.23 или по-нова. На Нашенски Комерс 0.21 обновете и Нашенски Комерс: дотогава новият Про спира с известие. Нашенски Комерс 0.23 спира Нашенски Про, по-стар от 0.10.0, и казва това с известие в Разширения и в настройките на Нашенски. Ако магазинът вече е на Нашенски Комерс 0.23, WordPress няма да предложи актуализацията, защото обновяването на по-стария Про има нужда от по-стария Нашенски Комерс. Качете zip файла на Нашенски Про 0.10.0 веднъж от <strong>Разширения &gt; Добавяне на разширение &gt; Качване на разширение</strong> и заменете инсталираното копие; добавката остава активна, с настройките и лиценза си. След това актуализациите на Про пак се показват в Табло &gt; Актуализации. Zip файла получавате от PristaDigital (<a href="https://pristadigital.com/contact/">pristadigital.com/contact</a>).</p>
 <p>Когато Нашенски Комерс липсва или е по-нов, отколкото този Нашенски Про познава, Про спира с известие и пак предлага собствената си актуализация.</p>
 <h3>Асистентът</h3>
 <ul>
@@ -2815,6 +2842,29 @@ section{padding:20px 16px}
 <p>Pro пише чернови на общите условия, политиката за поверителност, политиката за бисквитките и отказа от отговорност с данните на магазина, а полетата за попълване са изброени най-горе. Намира и вашите страници с общи условия, поверителност и бисквитки, показва какво липсва спрямо неговия текст и записва само отметнатите части, след като кликнете и напишете думата за потвърждение. Старият текст се пази преди това и може да се върне точно. Страници, направени с page builder, който пази собствени данни за изгледа, само се четат.</p>
 <h3>Бисквитки Pro</h3>
 <p>Един екран със сканирането, списъка с бисквитки, банера и записите на избора на всеки посетител. Банерът може да се включи само след завършено сканиране. Google Tag Manager с Consent Mode v2 и шорткод <code>[nashenski_cookie_table]</code>, който изброява всички бисквитки за политиката ви за бисквитките.</p>
+<h3>Експресно плащане с куриери</h3>
+<p>Нашенски Комерс скрива бутоните Apple Pay, Google Pay и Link в магазин с куриери, защото прозорецът за плащане не може да избере офис, автомат или адрес. Про връща бутоните на WooCommerce Stripe Gateway, а доставката се избира на страницата.</p>
+<ul>
+<li><strong>Включване:</strong> отметнете „Експресно плащане (Apple Pay, Google Pay, Link) с куриери“ в <strong>WooCommerce &gt; Настройки &gt; Нашенски Комерс &gt; Нашенски Про</strong>. Изключено е, докато не го включите. Редът под отметката казва дали WooCommerce Stripe Gateway е активен, коя е версията му и къде се показват бутоните.</li>
+<li><strong>Какво изисква:</strong> Нашенски Комерс 0.23.2 или по-нов, WooCommerce Stripe Gateway 11.2.0 или по-нов с включени бутони за експресно плащане (Apple Pay и Google Pay или Link) в неговите настройки и куриерски метод в зоната за доставка за България. С по-стар Stripe Gateway бутоните остават скрити. Бутоните за експресно плащане на WooPayments и PayPal Payments остават скрити.</li>
+<li><strong>Надписът на бутона:</strong> докато експресното плащане е включено, Про показва бутоните Apple Pay и Google Pay с вида „Купи“ (Buy), каквото и да е избрано в „Button Type“ в настройките за експресно плащане на WooCommerce Stripe Gateway (по подразбиране „Only icon“, без думи), защото Законът за защита на потребителите (чл. 49, ал. 2) изисква бутонът за поръчка да казва, че поръчката е със задължение за плащане. Настройките на Stripe остават, както сте ги задали. Бутонът Link няма избор на надпис.</li>
+<li><strong>Къде се показват бутоните:</strong> където ги поставят настройките на WooCommerce Stripe Gateway: на страницата на продукт, който се доставя, и в количката и поръчката, когато количката се доставя като една пратка. Където Stripe не показва бутон, Про не добавя нищо към страницата.</li>
+<li><strong>Редът над бутоните:</strong> „Доставката (офис, автомат или адрес) и общата сума с ДДС се виждат в прозореца за плащане, преди да потвърдите. С плащането приемате Общите условия.“, с връзка към страницата с общите условия. В класическата количка и в поръчката добавя „Изберете доставката на тази страница; тя е първа в прозореца за плащане.“</li>
+<li><strong>Редът за доставка:</strong> на страниците на продуктите и в блоковата количка: „Доставка: още не е избрана“ с „Изберете доставка“ или изборът и цената му с ДДС с „Промяна“. Бутонът отваря прозорец с начина на доставка (до офис, до автомат, до адрес: само тези, които предлагат куриерските Ви методи), куриера, населеното място и, за офис или автомат, собствения списък и карта на Нашенски Комерс. Изборът е същият като в поръчката: избран на страницата на продукт, се вижда в поръчката, и обратно. В класическата количка и в поръчката купувачът избира в собствения избор на доставка на Нашенски Комерс.</li>
+<li><strong>В прозореца за плащане:</strong> избраният офис, автомат или адрес е пръв и избран, с цена за плащане с карта. След него, за адрес в България, по една възможност „до адреса Ви: {населено място}“ за всеки куриер, с цена за населеното място от адреса в портфейла. BOX NOW се показва само когато е избран на страницата.</li>
+<li><strong>„Адрес за проверка“:</strong> поръчка до адрес от прозореца за плащане получава улицата така, както я е написал портфейлът, а не избрана от списъците на куриера. Колоната „Товарителница“ в списъка с поръчки и екранът на поръчката (под адреса за доставка) показват „Адрес за проверка“, докато поръчката чака плащане, се обработва или е задържана, а частна бележка казва защо. Проверете улицата, преди да направите товарителница. Поръчка до избран офис или автомат се изпраща там, а адресът от портфейла остава адрес за фактура.</li>
+<li><strong>Цени:</strong> поръчката запазва цената на доставката, която купувачът е видял в прозореца за плащане. Когато куриерът я оцени другояче при поръчката, бележка дава и двете цени.</li>
+</ul>
+<p><strong>Ограничения.</strong></p>
+<ul>
+<li>Когато куриер отговаря бавно (над 3 секунди или над 10 секунди за всички куриери заедно), възможността му не влиза в прозореца за плащане, а редът за доставка не показва цена, вместо да покаже грешна.</li>
+<li>Адрес извън България се отказва в прозореца за плащане, освен ако на страницата е избран офис или автомат.</li>
+<li>Бутонът на страницата на продукт купува само този продукт: Stripe първо изпразва количката и не я връща след отказ.</li>
+<li>Цена по договаряне с куриера (например за твърде голяма пратка) не се предлага в прозореца за плащане.</li>
+<li>Експресното плащане е във всеки план. Когато лицензът изтече, бутоните продължават да работят и се заключва само настройката.</li>
+</ul>
+<h3>Повторно плащане след неуспешно плащане</h3>
+<p>Когато плащане със Stripe не завърши, поръчката остава. След 20 минути Про пита Stripe дали парите са дошли; само когато Stripe потвърди, че нищо не е платено, поръчката става „Неуспешна“ и купувачът получава един имейл с бутон за плащане (клиент с профил и връзка към поръчките си) и едно напомняне след 24 часа. Редактира се или се изключва в <strong>WooCommerce &gt; Настройки &gt; Имейли</strong>.</p>
 <h3>Поверителност</h3>
 <p>Чатът минава през сървъра на Нашенски Про на ai.nashenski.com. Инструментите на асистента изпращат данни за магазина и продуктите, суми, броеве, номера и статуси на поръчки. Имена, адреси, имейли, телефони, бележки и IP адреси на клиентите не стигат до сървъра или до модела, освен ако не ги напишете сами в чата. Запазените пароли и тайните ключове на сайта не напускат магазина. Чатът не се пази: живее в отворения раздел на браузъра и изчезва, когато го затворите. Сървърът пази само броя токени и изразходваните кредити за всеки въпрос, и лиценза.</p>
 <h3>Кредити</h3>
